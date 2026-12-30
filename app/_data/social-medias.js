@@ -1,10 +1,13 @@
-export const socialMedias = [
+// TODO(Charan): add the real profile links below.
+// A link with an empty href is hidden, so the site never sends visitors
+// to the plain Instagram or YouTube home page.
+const allSocialMedias = [
   {
-    href: 'https://instagram.com',
+    href: '', // e.g. https://www.instagram.com/<charan-handle>/
     title: 'Instagram',
   },
   {
-    href: 'https://youtube.com',
+    href: '', // e.g. https://www.youtube.com/@<charan-channel>
     title: 'YouTube',
   },
   {
@@ -12,3 +15,5 @@ export const socialMedias = [
     title: 'WhatsApp',
   },
 ];
+
+export const socialMedias = allSocialMedias.filter(({ href }) => href);

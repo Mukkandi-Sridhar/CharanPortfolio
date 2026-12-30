@@ -7,7 +7,7 @@ import { Contact, Navbar, Transition } from '@/layout';
 
 /** @type {import('next').Metadata} */
 export const metadata = {
-  title: 'About | Kurni Charan Kumar',
+  title: 'About',
   description:
     'Learn more about Kurni Charan Kumar — Short-Form Video Editor specializing in Reels, Shorts, Motion Graphics, and Sound Design.',
 };
@@ -63,22 +63,23 @@ export default function About() {
           </section>
 
           {/* Stats Bar */}
-          <section className='grid grid-cols-2 gap-6 rounded-3xl border border-white/10 bg-neutral-900/50 p-8 text-center backdrop-blur-md md:grid-cols-4'>
+          {/* TODO(Charan): confirm these numbers before sharing the site widely. */}
+          <section className='grid grid-cols-2 gap-6 rounded-3xl border border-white/10 bg-neutral-950 p-8 text-center md:grid-cols-4'>
             <div className='space-y-1'>
               <p className='text-3xl font-extrabold text-white sm:text-5xl'>100+</p>
-              <p className='text-xs font-medium uppercase tracking-wider text-neutral-400 sm:text-sm'>Videos Edited</p>
+              <p className='text-xs font-medium uppercase tracking-wider text-neutral-300 sm:text-sm'>Videos Edited</p>
             </div>
             <div className='space-y-1'>
               <p className='text-3xl font-extrabold text-white sm:text-5xl'>50M+</p>
-              <p className='text-xs font-medium uppercase tracking-wider text-neutral-400 sm:text-sm'>Organic Views</p>
+              <p className='text-xs font-medium uppercase tracking-wider text-neutral-300 sm:text-sm'>Organic Views</p>
             </div>
             <div className='space-y-1'>
               <p className='text-3xl font-extrabold text-white sm:text-5xl'>99%</p>
-              <p className='text-xs font-medium uppercase tracking-wider text-neutral-400 sm:text-sm'>Client Satisfaction</p>
+              <p className='text-xs font-medium uppercase tracking-wider text-neutral-300 sm:text-sm'>Client Satisfaction</p>
             </div>
             <div className='space-y-1'>
               <p className='text-3xl font-extrabold text-white sm:text-5xl'>24h</p>
-              <p className='text-xs font-medium uppercase tracking-wider text-neutral-400 sm:text-sm'>Rapid Delivery</p>
+              <p className='text-xs font-medium uppercase tracking-wider text-neutral-300 sm:text-sm'>Rapid Delivery</p>
             </div>
           </section>
 
@@ -92,32 +93,32 @@ export default function About() {
             </div>
 
             <div className='grid grid-cols-1 gap-8 md:grid-cols-3'>
-              <div className='space-y-4 rounded-3xl border border-white/10 bg-neutral-900/40 p-8 transition-all hover:border-white/20'>
+              <div className='space-y-4 rounded-3xl border border-white/10 bg-neutral-950 p-8 text-white transition-all hover:border-white/20'>
                 <div className='flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white'>
                   <Zap size={24} />
                 </div>
                 <h3 className='text-xl font-bold'>Pacing & Hook Design</h3>
-                <p className='text-sm leading-relaxed text-muted-foreground'>
+                <p className='text-sm leading-relaxed text-neutral-300'>
                   The first 3 seconds decide if a viewer stays. I design dynamic hooks with visual movement to instantly grab attention.
                 </p>
               </div>
 
-              <div className='space-y-4 rounded-3xl border border-white/10 bg-neutral-900/40 p-8 transition-all hover:border-white/20'>
+              <div className='space-y-4 rounded-3xl border border-white/10 bg-neutral-950 p-8 text-white transition-all hover:border-white/20'>
                 <div className='flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white'>
                   <Film size={24} />
                 </div>
                 <h3 className='text-xl font-bold'>Kinetic Motion Graphics</h3>
-                <p className='text-sm leading-relaxed text-muted-foreground'>
+                <p className='text-sm leading-relaxed text-neutral-300'>
                   Custom animated captions, lower thirds, callouts, and smooth After Effects transitions that elevate raw footage.
                 </p>
               </div>
 
-              <div className='space-y-4 rounded-3xl border border-white/10 bg-neutral-900/40 p-8 transition-all hover:border-white/20'>
+              <div className='space-y-4 rounded-3xl border border-white/10 bg-neutral-950 p-8 text-white transition-all hover:border-white/20'>
                 <div className='flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white'>
                   <Award size={24} />
                 </div>
                 <h3 className='text-xl font-bold'>Immersive Sound Design</h3>
-                <p className='text-sm leading-relaxed text-muted-foreground'>
+                <p className='text-sm leading-relaxed text-neutral-300'>
                   Layered sound effects, riser impacts, and beat-matched audio mixing that give videos punch and professional polish.
                 </p>
               </div>
@@ -126,7 +127,7 @@ export default function About() {
 
           {/* Software Suite */}
           <section className='space-y-8 rounded-3xl border border-white/10 bg-neutral-950 p-8 sm:p-12'>
-            <h3 className='text-center text-2xl font-bold sm:text-3xl'>Software Stack</h3>
+            <h3 className='text-center text-2xl font-bold text-white sm:text-3xl'>Software Stack</h3>
             <div className='flex flex-wrap items-center justify-center gap-6 text-sm font-semibold text-neutral-300 sm:gap-10 sm:text-base'>
               <div className='flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3'>
                 <Video className='text-sky-400' size={18} /> Adobe Premiere Pro

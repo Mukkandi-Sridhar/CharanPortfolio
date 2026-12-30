@@ -8,13 +8,13 @@ import { Contact, Navbar, Transition } from '@/layout';
 
 import { VideoModal } from '../../_layout/project/modal';
 
+// TODO(Charan): add new edits here as they are finished.
 const allProjects = [
-  { id: 1, type: 'video', source: '/videos/Video1.mp4', title: 'Viral Event Cut 01', category: 'Reels', thumbnail: '/images/thumb-reels.jpg' },
+  { id: 1, type: 'video', source: '/videos/Video1.mp4', title: 'Viral Reel Cut 01', category: 'Reels', thumbnail: '/images/thumb-reels.jpg' },
   { id: 2, type: 'video', source: '/videos/Video2.mp4', title: 'Instagram Reel 02', category: 'Reels', thumbnail: '/images/thumb-reels.jpg' },
   { id: 3, type: 'video', source: '/videos/Video3.mp4', title: 'YouTube Short 03', category: 'Shorts', thumbnail: '/images/thumb-shorts.jpg' },
   { id: 4, type: 'video', source: '/videos/Video4.mp4', title: 'Commercial Brand Ad 04', category: 'Ads', thumbnail: '/images/thumb-ads.jpg' },
   { id: 5, type: 'video', source: '/videos/Video5.mp4', title: 'Motion Graphics Short 05', category: 'Motion', thumbnail: '/images/thumb-motion.jpg' },
-  { id: 6, type: 'video', source: '/videos/Video1.mp4', title: 'High Retention Edit 06', category: 'Reels', thumbnail: '/images/thumb-reels.jpg' },
 ];
 
 export default function Work() {

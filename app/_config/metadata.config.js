@@ -1,6 +1,6 @@
 /** @type {import('next').Metadata} */
 export const rootMetadata = {
-  metadataBase: new URL('https://kcharan-portfolio.vercel.app/'),
+  metadataBase: new URL('https://charan-portfolio-delta-pearl.vercel.app/'),
   title: {
     template: '%s | Kurni Charan Kumar',
     default: 'Kurni Charan Kumar • Freelance Video Editor',
@@ -12,7 +12,7 @@ export const rootMetadata = {
   referrer: 'origin-when-cross-origin',
   keywords: ['Video Editing', 'Reels', 'Shorts', 'Motion Graphics'],
   authors: [
-    { name: 'Kurni Charan Kumar', url: 'https://kcharan-portfolio.vercel.app' },
+    { name: 'Kurni Charan Kumar', url: 'https://charan-portfolio-delta-pearl.vercel.app' },
   ],
   creator: 'Kurni Charan Kumar',
   publisher: 'Kurni Charan Kumar',
@@ -22,21 +22,20 @@ export const rootMetadata = {
     description:
       'Passionate Video Editor focused on creating engaging short-form content, Instagram Reels, YouTube Shorts, with storytelling, motion graphics, and sound design.',
     siteId: '',
+    // TODO(Charan): confirm the X/Twitter handle, or remove this line.
     creator: '@kcharanedits',
     creatorId: '',
     images: {
-      url: 'https://kcharan-portfolio.vercel.app/screenshot.png',
+      url: 'https://charan-portfolio-delta-pearl.vercel.app/screenshot.png',
       alt: 'Kurni Charan Kumar Portfolio Screenshot',
     },
   },
   robots: {
-    index: false,
+    index: true,
     follow: true,
-    nocache: true,
     googleBot: {
       index: true,
-      follow: false,
-      noimageindex: true,
+      follow: true,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,

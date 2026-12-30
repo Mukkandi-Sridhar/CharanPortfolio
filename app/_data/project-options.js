@@ -1,3 +1,6 @@
+// Only five real edits are in /public/videos right now. Each sliding row
+// needs at least four cards to fill wide screens, so some edits repeat.
+// TODO(Charan): add more finished edits to /public/videos and list them here.
 export const projectOptions = {
   first: [
     { type: 'video', source: '/videos/Video1.mp4', title: 'Viral Reel Cut 01' },
