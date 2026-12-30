@@ -2,140 +2,175 @@
 
 import { useState } from 'react';
 
-import { CheckCircle, MapPin, Phone, Send, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MapPin, Phone, Send } from 'lucide-react';
 
+import { whatsappLink } from '@/data';
 import { Contact, Navbar, Transition } from '@/layout';
 
+// TODO(Charan): change these choices to match the work and prices you offer.
+const videoTypes = ['Instagram Reels', 'YouTube Shorts', 'Brand or social ad', 'Motion graphics', 'Something else'];
+const volumes = ['Just one video', '2 to 5 videos', '6 to 15 a month', 'More than 15 a month'];
+const deadlines = ['This week', 'In 2 weeks', 'This month', 'No rush'];
+
+const STEPS = ['What you need', 'How much', 'Timing and details'];
+
 export default function ContactPage() {
-  const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [step, setStep] = useState(0);
+  const [type, setType] = useState('');
+  const [volume, setVolume] = useState('');
+  const [deadline, setDeadline] = useState('');
+  const [budget, setBudget] = useState('');
+  const [note, setNote] = useState('');
 
-  const handleSubmit = (e) => {
+  const canNext = (step === 0 && type) || (step === 1 && volume) || step === 2;
+
+  const message = [
+    'Hi Charan! I saw your portfolio and have a project.',
+    type && `Type: ${type}`,
+    volume && `How many: ${volume}`,
+    deadline && `Needed by: ${deadline}`,
+    budget.trim() && `Budget: ${budget.trim()}`,
+    note.trim() && `Details: ${note.trim()}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const handleSubmit = e => {
     e.preventDefault();
-    const text = message.trim() ? message.trim() : "Hi Charan! I would like to discuss a video editing project with you.";
-    const url = `https://wa.me/918790792645?text=${encodeURIComponent(text)}`;
-    setSubmitted(true);
-    window.open(url, '_blank');
-
-    setTimeout(() => {
-      setSubmitted(false);
-      setMessage('');
-    }, 5000);
+    window.open(whatsappLink(message), '_blank', 'noopener');
   };
 
   return (
     <Transition>
       <Navbar />
-      <main className='min-h-screen bg-background px-6 pt-32 pb-24 text-foreground sm:px-12 lg:px-24'>
-        <div className='mx-auto max-w-5xl space-y-12'>
-
-          {/* Header */}
-          <div className='max-w-3xl space-y-4'>
-            <div className='inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary'>
-              <Sparkles size={14} /> Start A Project
-            </div>
-            <h1 className='text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl'>
-              Let’s turn your ideas into <span className='italic text-neutral-400'>high-impact videos</span>.
+      <main className='min-h-screen bg-neutral-950 px-6 pb-24 pt-32 text-white sm:px-12'>
+        <div className='mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr]'>
+          <div className='space-y-6'>
+            <p className='text-sm text-neutral-500'>Start a project</p>
+            <h1 className='text-[clamp(2.4rem,6vw,4.5rem)] font-medium leading-[0.95] tracking-tight'>
+              Tell me what you need
             </h1>
-            <p className='text-base leading-relaxed text-muted-foreground sm:text-lg'>
-              Have a project in mind or need short-form editing? Send a quick message below to connect on WhatsApp directly.
+            <p className='max-w-md text-lg leading-relaxed text-neutral-400'>
+              Answer three quick questions. Your answers open in WhatsApp as a
+              ready message, so you can send it in one tap.
             </p>
+
+            <div className='space-y-3 pt-4 text-sm'>
+              <a href='tel:+918790792645' className='flex items-center gap-3 text-neutral-300 hover:text-white'>
+                <Phone size={16} /> +91 87907 92645
+              </a>
+              <p className='flex items-center gap-3 text-neutral-300'>
+                <MapPin size={16} /> India, working with clients anywhere
+              </p>
+            </div>
           </div>
 
-          <div className='grid grid-cols-1 items-start gap-8 lg:grid-cols-12'>
-
-            {/* Direct Contact Info */}
-            <div className='space-y-4 lg:col-span-5'>
-              <div className='space-y-4 rounded-3xl border border-white/15 bg-neutral-900/90 p-6 sm:p-8 shadow-2xl backdrop-blur-xl'>
-                <h3 className='text-lg font-bold text-white tracking-wide'>Contact Directly</h3>
-
-                <div className='space-y-3'>
-                  <a
-                    href='https://wa.me/918790792645'
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='group flex items-center gap-4 rounded-2xl border border-emerald-500/40 bg-emerald-950/40 p-4 transition-all hover:border-emerald-400 hover:bg-emerald-950/70 shadow-md'
-                  >
-                    <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 transition-transform group-hover:scale-110'>
-                      <Send size={18} />
-                    </div>
-                    <div className='overflow-hidden'>
-                      <p className='text-xs font-semibold uppercase tracking-wider text-emerald-300'>WhatsApp</p>
-                      <p className='truncate text-sm font-medium text-emerald-100 sm:text-base'>+91 87907 92645</p>
-                    </div>
-                  </a>
-
-                  <a
-                    href='tel:+918790792645'
-                    className='group flex items-center gap-4 rounded-2xl border border-white/10 bg-neutral-950/70 p-4 transition-all hover:border-white/30 hover:bg-neutral-950 shadow-md'
-                  >
-                    <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white transition-transform group-hover:scale-110'>
-                      <Phone size={18} />
-                    </div>
-                    <div>
-                      <p className='text-xs font-semibold uppercase tracking-wider text-neutral-400'>Phone Call</p>
-                      <p className='text-sm font-medium text-white sm:text-base'>+91 87907 92645</p>
-                    </div>
-                  </a>
-
-                  <div className='flex items-center gap-4 rounded-2xl border border-white/10 bg-neutral-950/70 p-4 shadow-md'>
-                    <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white'>
-                      <MapPin size={18} />
-                    </div>
-                    <div>
-                      <p className='text-xs font-semibold uppercase tracking-wider text-neutral-400'>Location</p>
-                      <p className='text-sm font-medium text-white sm:text-base'>India • Worldwide</p>
-                    </div>
-                  </div>
+          <form
+            onSubmit={handleSubmit}
+            className='rounded-3xl border border-white/10 bg-neutral-900 p-6 sm:p-8'
+          >
+            <div className='mb-8 flex gap-2'>
+              {STEPS.map((label, index) => (
+                <div key={label} className='flex-1 space-y-2'>
+                  <div
+                    className={`h-1 rounded-full transition-colors ${index <= step ? 'bg-emerald-400' : 'bg-white/10'}`}
+                  />
+                  <p className={`text-xs ${index === step ? 'text-white' : 'text-neutral-500'}`}>{label}</p>
                 </div>
-              </div>
+              ))}
             </div>
 
-            {/* Quick Text Box */}
-            <div className='rounded-3xl border border-white/15 bg-neutral-900/90 p-6 sm:p-8 shadow-2xl backdrop-blur-xl lg:col-span-7'>
-              <h3 className='mb-4 text-xl font-bold text-white tracking-wide'>Send Quick Message</h3>
+            {step === 0 ? (
+              <Choice label='What kind of video?' options={videoTypes} value={type} onChange={setType} />
+            ) : null}
 
-              {submitted ? (
-                <div className='space-y-3 rounded-2xl border border-emerald-500/40 bg-emerald-950/40 p-6 text-center text-emerald-300 shadow-xl'>
-                  <CheckCircle size={40} className='mx-auto text-emerald-400' />
-                  <h4 className='text-lg font-bold'>Opening WhatsApp...</h4>
-                  <a
-                    href={`https://wa.me/918790792645?text=${encodeURIComponent(message.trim() || "Hi Charan!")}`}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black shadow-lg hover:bg-emerald-400 transition-colors'
-                  >
-                    <Send size={14} /> Open WhatsApp
-                  </a>
-                </div>
+            {step === 1 ? (
+              <Choice label='How many videos?' options={volumes} value={volume} onChange={setVolume} />
+            ) : null}
+
+            {step === 2 ? (
+              <div className='space-y-6'>
+                <Choice label='When do you need it?' options={deadlines} value={deadline} onChange={setDeadline} />
+                <label className='block space-y-2'>
+                  <span className='text-sm text-neutral-300'>Budget (optional)</span>
+                  <input
+                    id='brief-budget'
+                    value={budget}
+                    onChange={e => setBudget(e.target.value)}
+                    placeholder='For example ₹5,000 for 5 Reels'
+                    className='h-12 w-full rounded-xl border border-white/10 bg-neutral-950 px-4 text-base text-white placeholder:text-neutral-600 focus:border-emerald-400 focus:outline-none'
+                  />
+                </label>
+                <label className='block space-y-2'>
+                  <span className='text-sm text-neutral-300'>Anything else? (optional)</span>
+                  <textarea
+                    id='brief-note'
+                    rows={3}
+                    value={note}
+                    onChange={e => setNote(e.target.value)}
+                    placeholder='Your niche, a reference video, or a link to your page'
+                    className='w-full resize-none rounded-xl border border-white/10 bg-neutral-950 px-4 py-3 text-base text-white placeholder:text-neutral-600 focus:border-emerald-400 focus:outline-none'
+                  />
+                </label>
+              </div>
+            ) : null}
+
+            <div className='mt-8 flex items-center justify-between gap-3'>
+              <button
+                type='button'
+                onClick={() => setStep(s => Math.max(0, s - 1))}
+                className={`inline-flex h-12 items-center gap-2 rounded-full px-4 text-sm text-neutral-300 hover:text-white ${step === 0 ? 'invisible' : ''}`}
+              >
+                <ArrowLeft size={16} /> Back
+              </button>
+
+              {step < 2 ? (
+                <button
+                  type='button'
+                  disabled={!canNext}
+                  onClick={() => setStep(s => s + 1)}
+                  className='inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-black transition-opacity disabled:opacity-30'
+                >
+                  Next <ArrowRight size={16} />
+                </button>
               ) : (
-                <form onSubmit={handleSubmit} className='space-y-4'>
-                  <div className='space-y-2'>
-                    <label className='text-xs font-semibold uppercase tracking-wider text-neutral-300'>Your Message</label>
-                    <textarea
-                      rows={5}
-                      placeholder='Type your message here...'
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      className='w-full resize-none rounded-2xl border border-white/15 bg-neutral-950/80 px-5 py-4 text-white placeholder-neutral-500 transition-all focus:border-emerald-400 focus:bg-neutral-950 focus:ring-1 focus:ring-emerald-400/40 focus:outline-none shadow-inner'
-                    />
-                  </div>
-
-                  <button
-                    type='submit'
-                    className='flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 py-4 text-sm font-bold uppercase tracking-wider text-black shadow-xl transition-all hover:bg-emerald-400 active:scale-[0.99]'
-                  >
-                    <Send size={18} /> Chat on WhatsApp
-                  </button>
-                </form>
+                <button
+                  type='submit'
+                  className='inline-flex h-12 items-center gap-2 rounded-full bg-emerald-500 px-6 text-sm font-semibold text-black hover:bg-emerald-400'
+                >
+                  <Send size={16} /> Open in WhatsApp
+                </button>
               )}
             </div>
-
-          </div>
-
+          </form>
         </div>
       </main>
       <Contact />
     </Transition>
+  );
+}
+
+/** @param {{ label: string; options: string[]; value: string; onChange: (v: string) => void }} props */
+function Choice({ label, options, value, onChange }) {
+  return (
+    <fieldset className='space-y-3'>
+      <legend className='mb-3 text-lg font-medium'>{label}</legend>
+      <div className='grid grid-cols-1 gap-2 sm:grid-cols-2'>
+        {options.map(option => (
+          <button
+            key={option}
+            type='button'
+            onClick={() => onChange(option)}
+            className={`min-h-[48px] rounded-xl border px-4 text-left text-sm transition-colors ${
+              value === option
+                ? 'border-emerald-400 bg-emerald-400/10 text-white'
+                : 'border-white/10 text-neutral-300 hover:border-white/30'
+            }`}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+    </fieldset>
   );
 }

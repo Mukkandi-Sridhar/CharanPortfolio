@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 
 import { motion } from 'framer-motion';
 
-import { projectOptions } from '@/data';
+import { cases, projectOptions } from '@/data';
 import { useProjectSlider } from '@/hooks';
 import { randomId } from '@/utils';
 
@@ -28,7 +28,7 @@ export function Project() {
       type={type}
       source={source}
       title={title}
-      onSelect={() => setSelectedVideo({ source, title })}
+      onSelect={() => setSelectedVideo(cases.find(item => item.source === source) || { source, title })}
     />
   ));
 
@@ -38,7 +38,7 @@ export function Project() {
       type={type}
       source={source}
       title={title}
-      onSelect={() => setSelectedVideo({ source, title })}
+      onSelect={() => setSelectedVideo(cases.find(item => item.source === source) || { source, title })}
     />
   ));
 

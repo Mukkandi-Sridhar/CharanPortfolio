@@ -7,7 +7,7 @@ import { Maximize, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 
 /**
  * @param {Object} props
- * @param {{ source: string; title?: string } | null} props.video
+ * @param {{ source: string; title?: string; category?: string; client?: string | null; goal?: string | null; work?: string[]; result?: string | null } | null} props.video
  * @param {() => void} props.onClose
  */
 export function VideoModal({ video, onClose }) {
@@ -108,7 +108,7 @@ export function VideoModal({ video, onClose }) {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className='relative flex max-h-[90vh] w-full max-w-[420px] flex-col items-center overflow-hidden rounded-3xl border border-white/20 bg-neutral-950/95 shadow-2xl md:max-w-[480px]'
+            className='relative flex max-h-[90vh] w-full max-w-[420px] flex-col items-center overflow-y-auto rounded-3xl border border-white/20 bg-neutral-950/95 shadow-2xl md:max-w-[480px]'
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar */}
@@ -127,7 +127,7 @@ export function VideoModal({ video, onClose }) {
             </div>
 
             {/* Video Player Box */}
-            <div className='group relative flex h-full max-h-[72vh] w-full items-center justify-center overflow-hidden bg-black'>
+            <div className='group relative flex h-full max-h-[60vh] w-full items-center justify-center overflow-hidden bg-black'>
               <video
                 ref={videoRef}
                 src={video.source}
@@ -149,6 +149,9 @@ export function VideoModal({ video, onClose }) {
                 </div>
               </button>
             </div>
+
+            {/* Project details, shown when the clip comes from the cases list */}
+            {video.category ? <VideoDetails video={video} /> : null}
 
             {/* Controls Bar */}
             <div className='flex w-full flex-col gap-3 border-t border-white/10 bg-neutral-900/80 px-5 py-4 backdrop-blur-md'>
@@ -196,5 +199,29 @@ export function VideoModal({ video, onClose }) {
         </motion.div>
       )}
     </AnimatePresence>
+  );
+}
+
+const PENDING = 'Details coming soon';
+
+/** @param {{ video: { category?: string; client?: string | null; goal?: string | null; work?: string[]; result?: string | null } }} props */
+function VideoDetails({ video }) {
+  const rows = [
+    ['Type', video.category],
+    ['Client', video.client || PENDING],
+    ['Goal', video.goal || PENDING],
+    ['What I did', video.work?.length ? video.work.join(', ') : PENDING],
+    ['Result', video.result || PENDING],
+  ];
+
+  return (
+    <dl className='grid w-full grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-white/10 px-5 py-4 text-xs text-neutral-300'>
+      {rows.map(([label, value]) => (
+        <div key={label} className='contents'>
+          <dt className='text-neutral-500'>{label}</dt>
+          <dd className={value === PENDING ? 'italic text-neutral-500' : ''}>{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

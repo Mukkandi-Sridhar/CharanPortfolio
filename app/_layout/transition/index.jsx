@@ -12,7 +12,11 @@ const INTRO_STORAGE_KEY = 'kcharan-intro-played';
 
 function hasIntroPlayed() {
   if (typeof window === 'undefined') return false;
-  return sessionStorage.getItem(INTRO_STORAGE_KEY) === 'true';
+  try {
+    return sessionStorage.getItem(INTRO_STORAGE_KEY) === 'true';
+  } catch {
+    return true;
+  }
 }
 
 /** @param {import('react').PropsWithChildren<unknown>} */
@@ -26,12 +30,16 @@ export function Transition({ children }) {
       return;
     }
 
-    sessionStorage.setItem(INTRO_STORAGE_KEY, 'true');
+    try {
+      sessionStorage.setItem(INTRO_STORAGE_KEY, 'true');
+    } catch {
+      // Storage can be blocked (private mode, embedded previews); skip it.
+    }
 
     const timeout = setTimeout(() => {
       setLoading(false);
       window.scrollTo(0, 0);
-    }, 2000);
+    }, 1000);
 
     return () => clearTimeout(timeout);
   }, [isLoading]);

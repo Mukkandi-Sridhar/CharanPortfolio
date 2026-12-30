@@ -3,7 +3,7 @@
 import { Play } from 'lucide-react';
 import Image from 'next/image';
 
-import { Center } from '@/components';
+import { Center, LazyVideo } from '@/components';
 
 /**
  * @param {Object} props
@@ -25,18 +25,9 @@ export function ProjectSlider({ type = 'video', source, title, onSelect }) {
       />
     ) : null;
 
+  const poster = source.replace(/\/videos\/Video(\d+)\.mp4$/, '/posters/video$1.jpg');
   const video =
-    type === 'video' ? (
-      <video
-        src={source}
-        className='pointer-events-none h-full w-full object-cover'
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload='metadata'
-      />
-    ) : null;
+    type === 'video' ? <LazyVideo source={source} poster={poster} /> : null;
 
   return (
     <Center

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { motion } from 'framer-motion';
 
@@ -23,6 +23,17 @@ export function OffcanvasToggle({ isOpen, handleOpen }) {
     callback: latest => latest <= 1 && handleOpen(false),
   });
 
+  // On phones and tablets the top menu links are hidden, so keep the menu
+  // button visible from the first screen. On desktop it still grows in on scroll.
+  const [isDesktop, setDesktop] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)');
+    const update = () => setDesktop(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
   return (
     <motion.div
       ref={containerRef}
@@ -32,7 +43,7 @@ export function OffcanvasToggle({ isOpen, handleOpen }) {
         duration: 1,
         ease: [0.76, 0, 0.24, 1],
       }}
-      style={{ scale: scrollYProgress }}
+      style={{ scale: isDesktop ? scrollYProgress : 1 }}
     >
       <MagneticButton
         size='md'

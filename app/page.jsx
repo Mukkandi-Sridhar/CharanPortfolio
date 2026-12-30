@@ -1,11 +1,14 @@
 import {
   Contact,
   Description,
-  Header,
+  Featured,
   Navbar,
+  Process,
   Project,
-  Thumbnail,
+  Services,
+  ShowreelHero,
   Transition,
+  WhatsappFloat,
 } from '@/layout';
 
 /** @type {import('next').Metadata} */
@@ -19,13 +22,16 @@ export default function Home() {
   return (
     <Transition>
       <Navbar />
-      <Header />
+      <ShowreelHero />
       <main>
+        <Featured />
         <Description />
-        <Thumbnail />
+        <Services />
+        <Process />
         <Project />
       </main>
       <Contact />
+      <WhatsappFloat />
     </Transition>
   );
 }
